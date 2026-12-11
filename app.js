@@ -391,6 +391,7 @@
     else { text = '…'; }
     num.textContent = text;
     num.classList.toggle('small', !big);
+    wrap.querySelector('.cap').style.visibility = big ? 'visible' : 'hidden';
     unit.style.visibility = big ? 'visible' : 'hidden';
     unit.textContent = text === 1 ? 'second' : 'seconds';
   }

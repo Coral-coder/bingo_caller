@@ -69,15 +69,16 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .pattern-card {
   flex: 1 1 auto; min-height: 0;
   background: var(--panel); border: 2px solid var(--accent); border-radius: var(--radius);
-  padding: 1vh; display: flex; flex-direction: column; align-items: center; gap: 0.6vh;
+  padding: 1vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6vh;
 }
+.pattern-card .card-fit { flex: 1 1 auto; min-height: 0; width: 100%; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5vh; }
 .mini-head { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; text-align: center; font-weight: 800; color: var(--accent); font-size: clamp(11px, 1.8vh, 18px); }
-.pattern-card .mini-head { width: min(100%, 22vh); }
+.pattern-card .mini-head { width: min(94cqw, 82cqh); }
 .mini-grid {
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
-  width: min(100%, 22vh); aspect-ratio: 1;
-  flex: 0 1 auto; min-height: 0;
+  aspect-ratio: 1;
 }
+.pattern-card .mini-grid { width: min(94cqw, 82cqh); }
 .mini-grid .c {
   border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid var(--line);
   transition: background 0.25s;
@@ -119,7 +120,7 @@ body[data-theme="light"] .letters { background: var(--accent); color: #fff; }
 .board .n {
   border: 0; background: transparent; padding: 0; border-radius: 8px;
   display: grid; place-items: center;
-  font-size: min(4.4cqw, 13cqh); font-weight: 700; font-variant-numeric: tabular-nums;
+  font-size: min(3.5cqw, 12cqh); font-weight: 700; font-variant-numeric: tabular-nums;
   opacity: var(--dim); transition: opacity 0.3s, background 0.3s, transform 0.2s;
 }
 .board .n.called { opacity: 1; text-shadow: 0 0 12px rgba(255,255,255,0.35); }
@@ -162,8 +163,8 @@ body[data-theme="light"] .letters { background: var(--accent); color: #fff; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 0.95;
   box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--bc) 70%, #fff);
 }
-.ball .face .l { font-weight: 800; font-size: 0.22em; }
-.ball .face .v { font-weight: 800; font-size: 0.42em; font-variant-numeric: tabular-nums; }
+.ball .face .l { font-weight: 800; font-size: 0.14em; letter-spacing: 0.02em; }
+.ball .face .v { font-weight: 800; font-size: 0.27em; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .ball { font-size: 11vh; }
 .ball.big { font-size: 17vh; }
 .ball.pop { animation: pop 0.5s cubic-bezier(.2,1.6,.4,1); }
@@ -281,7 +282,6 @@ input[type=text], select {
   .controls { grid-column: 1 / 3; flex-direction: row; flex-wrap: wrap; }
   .controls > * { flex: 1; }
   .digits { font-size: clamp(28px, 5vh, 60px); }
-  .mini-grid, .pattern-card .mini-head { width: min(100%, 14vh); }
   .main { grid-template-rows: minmax(0, 1fr) minmax(0, 22%); }
   .current .ball.big { width: 12vh; height: 12vh; font-size: 12vh; }
   .recent-balls .ball { width: 7vh; height: 7vh; font-size: 7vh; }
