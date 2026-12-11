@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bingo Caller">
+<meta name="theme-color" content="#0b1a4a">
+<title>Bingo Caller</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="ocean">
+<div class="app" id="app">
+
+  <aside class="side">
+    <div class="brand">
+      <h1 id="title">Bingo Caller</h1>
+      <div class="tools">
+        <button class="icon-btn" id="btnHistory" title="Call history (H)" aria-label="Call history">
+          <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 8.95 10h-2.02A7 7 0 1 1 13 5V3zm-1 4v6l5 3 .9-1.5-3.9-2.3V7H12zM17 2v6h-2V4.4"/></svg>
+        </button>
+        <button class="icon-btn" id="btnCheck" title="Check a card (C)" aria-label="Check a card">
+          <svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h14V5H5zm4.6 10.6L6.8 12.8l1.4-1.4 1.4 1.4 4.6-4.6 1.4 1.4-6 6z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnFull" title="Full screen (F)" aria-label="Full screen">
+          <svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Settings (S)" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.2h-4L10.7 6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.3 2.7h4l.3-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="counter">
+      <div class="count-box"><span class="digits" id="callCount">0</span><span class="cap">Calls</span></div>
+      <div class="count-box"><span class="digits" id="prevNum">–</span><span class="cap">Previous</span></div>
+    </div>
+
+    <button class="pattern-card" id="btnPattern" title="Choose pattern (P)" aria-label="Choose pattern">
+      <div class="mini-head"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+      <div class="mini-grid" id="miniGrid"></div>
+      <div class="pattern-name" id="patternName"></div>
+    </button>
+
+    <div class="controls">
+      <button class="btn primary" id="btnStart">Start</button>
+      <div class="row2">
+        <button class="btn" id="btnNext">Next number</button>
+        <button class="btn" id="btnUndo" title="Undo last call (U)">Undo</button>
+      </div>
+      <button class="btn outline" id="btnReset">Reset board</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="board-wrap">
+      <div class="letters" id="letters"></div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <section class="bottom">
+      <div class="current">
+        <div class="ball big" id="currentBall"></div>
+        <div class="cap">Current call</div>
+      </div>
+      <div class="recent" id="recentWrap">
+        <div class="recent-balls" id="recentBalls"></div>
+        <div class="cap"><span id="recentLabel">Previous 5 calls</span> <button class="link" id="btnHistory2">Show history</button></div>
+      </div>
+      <div class="countdown" id="countdownWrap">
+        <div class="cap">Next call in</div>
+        <div class="cd-num" id="cdNum">–</div>
+        <div class="cap" id="cdUnit">seconds</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Pattern picker -->
+<dialog id="dlgPattern">
+  <div class="dlg-head"><h2>Choose a pattern</h2><button class="icon-btn close" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body">
+    <div class="pattern-list" id="patternList"></div>
+    <h3>Make your own</h3>
+    <div class="editor">
+      <div>
+        <div class="mini-head ed"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+        <div class="edit-grid" id="editGrid"></div>
+      </div>
+      <div class="editor-side">
+        <label>Pattern name<input type="text" id="editName" maxlength="40" placeholder="Name your pattern"></label>
+        <p class="hint">Tap squares to mark the pattern. The center is the free space.</p>
+        <div class="row2">
+          <button class="btn" id="btnEditClear">Clear</button>
+          <button class="btn primary" id="btnEditSave">Save and use</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- History -->
+<dialog id="dlgHistory">
+  <div class="dlg-head"><h2>Call history</h2><button class="icon-btn close" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body">
+    <div class="seg" id="histMode">
+      <button data-mode="order" class="on">In call order</button>
+      <button data-mode="letter">By letter</button>
+    </div>
+    <div id="historyBody"></div>
+  </div>
+</dialog>
+
+<!-- Check card -->
+<dialog id="dlgCheck">
+  <div class="dlg-head"><h2>Check a card</h2><button class="icon-btn close" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body check-body">
+    <div>
+      <div class="mini-head ed"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+      <div class="check-grid" id="checkGrid"></div>
+    </div>
+    <div class="check-side">
+      <p class="hint">Type the numbers from the player's card. Called numbers light up, and the result checks the current pattern.</p>
+      <div class="check-result" id="checkResult"></div>
+      <button class="btn" id="btnCheckClear">Clear card</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Settings -->
+<dialog id="dlgSettings">
+  <div class="dlg-head"><h2>Settings</h2><button class="icon-btn close" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body" id="settingsBody"></div>
+</dialog>
+
+<!-- Confirm -->
+<dialog id="dlgConfirm" class="small">
+  <div class="dlg-body">
+    <p id="confirmText"></p>
+    <div class="row2">
+      <button class="btn" id="confirmNo">Cancel</button>
+      <button class="btn primary" id="confirmYes">Yes</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
