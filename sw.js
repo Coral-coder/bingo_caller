@@ -1,5 +1,5 @@
 // Network first, so updates show up right away; falls back to the saved copy offline.
-const CACHE = 'bingo-caller-v4';
+const CACHE = 'bingo-caller-v5';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'icon.svg', 'apple-touch-icon.png', 'manifest.webmanifest', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
