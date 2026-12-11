@@ -338,6 +338,7 @@
       b.dataset.n = n;
       b.textContent = n;
       b.style.setProperty('--lc', `var(--${letterOf(n)})`);
+      if (letterOf(n) === 'N') b.style.setProperty('--lt', '#10182e');
       board.appendChild(b);
     }
   }

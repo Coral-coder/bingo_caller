@@ -124,7 +124,7 @@ body[data-theme="light"] .letters { background: var(--accent); color: #fff; }
   opacity: var(--dim); transition: opacity 0.3s, background 0.3s, transform 0.2s;
 }
 .board .n.called { opacity: 1; text-shadow: 0 0 12px rgba(255,255,255,0.35); }
-.board .n.latest { background: var(--lc, var(--accent)); color: #fff; opacity: 1; text-shadow: none; }
+.board .n.latest { background: var(--lc, var(--accent)); color: var(--lt, #fff); opacity: 1; text-shadow: none; }
 .board .n.latest.pulse { animation: pulse 1.6s ease-in-out infinite; }
 .board .n.skipped { opacity: calc(var(--dim) * 0.35); text-decoration: line-through; }
 .board .n:active { transform: scale(0.92); }

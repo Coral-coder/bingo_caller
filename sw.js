@@ -1,5 +1,5 @@
 // Network first, so updates show up right away; falls back to the saved copy offline.
-const CACHE = 'bingo-caller-v1';
+const CACHE = 'bingo-caller-v3';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'icon.svg', 'apple-touch-icon.png', 'manifest.webmanifest', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -11,7 +11,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request.url, { cache: 'no-cache' })
       .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return res; })
       .catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match('index.html')))
   );
