@@ -120,7 +120,7 @@ body[data-theme="light"] .letters { background: var(--accent); color: #fff; }
 .board .n {
   border: 0; background: transparent; padding: 0; border-radius: 8px;
   display: grid; place-items: center;
-  font-size: min(3.5cqw, 12cqh); font-weight: 700; font-variant-numeric: tabular-nums;
+  font-size: min(3.9cqw, 13cqh); font-weight: 700; font-variant-numeric: tabular-nums;
   opacity: var(--dim); transition: opacity 0.3s, background 0.3s, transform 0.2s;
 }
 .board .n.called { opacity: 1; text-shadow: 0 0 12px rgba(255,255,255,0.35); }
